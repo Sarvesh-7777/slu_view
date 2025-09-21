@@ -1,0 +1,32 @@
+[
+  {
+    "reviewer": "Jane D.",
+    "rating": 4.0,
+    "date": "2025-09-01",
+    "text": "Loved the latte art! Service was quick. Will return."
+  },
+  {
+    "reviewer": "Ben R.",
+    "rating": 5.0,
+    "date": "2025-08-22",
+    "text": "Incredible dinner. The seasonal beet salad was the best I've had in town."
+  },
+  {
+    "reviewer": "Lydia M.",
+    "rating": 3.5,
+    "date": "2025-08-10",
+    "text": "Nice staff but the line was long. Pastries were fresh though."
+  },
+  {
+    "reviewer": "Ali K.",
+    "rating": 4.2,
+    "date": "2025-07-28",
+    "text": "Great view from the rooftop. Cocktails could use more balance."
+  },
+  {
+    "reviewer": "Sophia P.",
+    "rating": 4.8,
+    "date": "2025-07-02",
+    "text": "Comfortable rooms and friendly front desk — perfect weekend stay."
+  }
+]

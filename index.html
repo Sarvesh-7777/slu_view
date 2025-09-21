@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SLUview — Local Reviews</title>
+  <link rel="stylesheet" href="slu.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">SLUview</h1>
+      <nav class="top-nav">
+        <a href="#" aria-current="page">Filters</a>
+        <a href="#">Featured</a>
+        <a href="#">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container grid-layout">
+    <!-- Column A: Filters / Navigation -->
+    <aside class="col col-a" aria-label="Filters">
+      <h2>Filter</h2>
+
+      <label class="form-label">Category
+        <select>
+          <option>All</option>
+          <option>Coffee & Tea</option>
+          <option>Restaurants</option>
+          <option>Hotels</option>
+          <option>Bars</option>
+        </select>
+      </label>
+
+      <label class="form-label">Price
+        <select>
+          <option>$</option>
+          <option>$$</option>
+          <option>$$$</option>
+        </select>
+      </label>
+
+      <label class="form-label">Min Rating
+        <input type="number" min="1" max="5" value="4" />
+      </label>
+
+      <section class="nav-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Top Rated</a></li>
+          <li><a href="#">Near Campus</a></li>
+          <li><a href="#">Open Now</a></li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- Column B: Featured Businesses -->
+    <section class="col col-b" aria-label="Featured Businesses">
+      <h2>Featured Businesses</h2>
+
+      <article class="biz-card">
+        <h3 class="biz-title">Coffee House A</h3>
+        <p class="meta">Coffee &amp; Tea · St. Louis, MO · $$ · ★ 4.5</p>
+        <p class="blurb">Neighborhood spot with pour-over, pastries, and cozy tables.</p>
+      </article>
+
+      <article class="biz-card">
+        <h3 class="biz-title">City Bistro</h3>
+        <p class="meta">Restaurants · St. Louis, MO · $$$ · ★ 4.2</p>
+        <p class="blurb">Seasonal menu with local ingredients and patio seating.</p>
+      </article>
+
+      <article class="biz-card">
+        <h3 class="biz-title">Riverfront Hotel</h3>
+        <p class="meta">Hotels · St. Louis, MO · $$$ · ★ 4.1</p>
+        <p class="blurb">Modern rooms, Mississippi views, and complimentary breakfast.</p>
+      </article>
+    </section>
+
+    <!-- Column C: Latest Reviews -->
+    <aside class="col col-c" aria-label="Latest Reviews">
+      <h2>Latest Reviews</h2>
+
+      <!-- Static fallback reviews (visible if JS disabled) -->
+      <div id="reviews-static">
+        <article class="review-card">
+          <div class="review-head"><strong>Jane D.</strong> · ★ 4.0 · <time>2025-09-01</time></div>
+          <p>Loved the latte art! Service was quick. Will return.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-head"><strong>Ben R.</strong> · ★ 5.0 · <time>2025-08-22</time></div>
+          <p>Incredible dinner. The seasonal beet salad was the best I've had in town.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-head"><strong>Lydia M.</strong> · ★ 3.5 · <time>2025-08-10</time></div>
+          <p>Nice staff but the line was long. Pastries were fresh though.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-head"><strong>Ali K.</strong> · ★ 4.2 · <time>2025-07-28</time></div>
+          <p>Great view from the rooftop. Cocktails could use more balance.</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-head"><strong>Sophia P.</strong> · ★ 4.8 · <time>2025-07-02</time></div>
+          <p>Comfortable rooms and friendly front desk — perfect weekend stay.</p>
+        </article>
+      </div>
+
+      <!-- Container where JS will populate reviews from data.json -->
+      <div id="reviews-dynamic" aria-live="polite"></div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 SLUview (class project)</p>
+    </div>
+  </footer>
+
+  <!-- Small script: fetches data.json and renders review cards (grad students) -->
+  <script>
+    (function loadReviews() {
+      const target = document.getElementById('reviews-dynamic');
+      if (!target) return;
+
+      fetch('data.json')
+        .then(r => {
+          if (!r.ok) throw new Error('Network response not ok');
+          return r.json();
+        })
+        .then(reviews => {
+          // hide static fallback when dynamic rendering succeeds
+          const staticBlock = document.getElementById('reviews-static');
+          if (staticBlock) staticBlock.style.display = 'none';
+
+          if (!Array.isArray(reviews)) return;
+          const frag = document.createDocumentFragment();
+          reviews.forEach(rv => {
+            const article = document.createElement('article');
+            article.className = 'review-card';
+            const head = document.createElement('div');
+            head.className = 'review-head';
+            const name = document.createElement('strong');
+            name.textContent = rv.reviewer || 'Anonymous';
+            head.appendChild(name);
+            const metaText = ` · ★ ${rv.rating} · `;
+            head.appendChild(document.createTextNode(metaText));
+            const time = document.createElement('time');
+            time.dateTime = rv.date || '';
+            time.textContent = rv.date || '';
+            head.appendChild(time);
+
+            const body = document.createElement('p');
+            body.textContent = rv.text || '';
+
+            article.appendChild(head);
+            article.appendChild(body);
+            frag.appendChild(article);
+          });
+          target.appendChild(frag);
+        })
+        .catch(err => {
+          console.warn('Could not load dynamic reviews:', err);
+          // leave static content visible as fallback
+        });
+    })();
+  </script>
+</body>
+</html>
